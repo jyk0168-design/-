@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>당직자 등록</h2>
+  <form method="post" action="{{ url_for('add_crew') }}" class="row">
+    <input name="name" placeholder="이름" required>
+    <select name="role">
+      <option value="사관">당직사관</option>
+      <option value="부원">당직 부원(타수·견시)</option>
+    </select>
+    <input name="position" placeholder="직책 (예: 2등항해사)">
+    <button type="submit">등록</button>
+  </form>
+  <form method="post" action="{{ url_for('sample_crew') }}">
+    <button type="submit" class="sub">예시 당직자 6명 불러오기 (가상 데이터)</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>당직자 목록 <span class="badge">{{ crew|length }}명</span></h2>
+  {% if crew %}
+  <table>
+    <thead><tr><th>번호</th><th>이름</th><th>구분</th><th>직책</th><th></th></tr></thead>
+    <tbody>
+    {% for c in crew %}
+      <tr>
+        <td>{{ loop.index }}</td><td>{{ c.name }}</td>
+        <td><span class="tag {{ 'off' if c.role == '사관' else 'rat' }}">{{ c.role }}</span></td>
+        <td>{{ c.position }}</td>
+        <td><form method="post" action="{{ url_for('delete_crew', crew_id=c.id) }}">
+          <button class="del" type="submit">삭제</button></form></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">등록된 당직자가 없습니다. 위에서 등록하거나 예시 데이터를 불러오세요.</p>
+  {% endif %}
+</section>
+{% endblock %}

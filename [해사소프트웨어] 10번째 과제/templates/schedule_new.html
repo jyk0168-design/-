@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>편성 조건 입력</h2>
+  <p class="hint">현재 당직사관 <b>{{ counts.get('사관', 0) }}명</b>, 당직 부원 <b>{{ counts.get('부원', 0) }}명</b>이 등록되어 있습니다.
+    사관 3명 · 4시간 당직이면 선박의 일반적인 3직제(00-04/12-16, 04-08/16-20, 08-12/20-24)로 편성됩니다.</p>
+  <form method="post" action="{{ url_for('create_schedule') }}" class="grid-form">
+    <label>근무표 이름 <input name="title" value="부산→광양 항차 당직표"></label>
+    <label>시작 날짜 <input type="date" name="start_date" value="{{ today }}" required></label>
+    <label>편성 일수
+      <select name="days">{% for d in range(1, 15) %}<option value="{{ d }}" {{ 'selected' if d == 7 }}>{{ d }}일</option>{% endfor %}</select>
+    </label>
+    <label>1회 당직 시간
+      <select name="watch_hours">{% for h in (2, 3, 4, 6, 8, 12) %}<option value="{{ h }}" {{ 'selected' if h == 4 }}>{{ h }}시간</option>{% endfor %}</select>
+    </label>
+    <button type="submit">근무표 자동 생성</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>저장된 근무표</h2>
+  {% if schedules %}
+  <table>
+    <thead><tr><th>이름</th><th>시작일</th><th>일수</th><th>당직 시간</th><th>만든 시각</th><th></th></tr></thead>
+    <tbody>
+    {% for s in schedules %}
+      <tr>
+        <td><a href="{{ url_for('schedule_view', sid=s.id) }}">{{ s.title }}</a></td>
+        <td>{{ s.start_date }}</td><td>{{ s.days }}일</td><td>{{ s.watch_hours }}시간</td><td>{{ s.created_at }}</td>
+        <td><form method="post" action="{{ url_for('schedule_delete', sid=s.id) }}"><button class="del">삭제</button></form></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="empty">아직 만든 근무표가 없습니다.</p>{% endif %}
+</section>
+{% endblock %}
