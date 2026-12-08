@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>항해선박 대시보드 - 해사호</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 상단 바 -->
+  <header class="topbar">
+    <div class="ship-title">
+      <span id="shipName" class="ship-name">해사호</span>
+      <span id="voyage" class="voyage">부산항 → 광양항</span>
+    </div>
+    <div id="clock" class="clock">----</div>
+  </header>
+
+  <main class="grid">
+    <!-- 기능02 지도·항적 -->
+    <section class="card map-card">
+      <h2>지도 · 항적 <small>기능02</small></h2>
+      <canvas id="mapCanvas"></canvas>
+      <div class="map-info">
+        <span>다음 경유점(<b id="nextWpName">-</b>)까지 <b id="distNext">-</b> 해리</span>
+        <span>남은 거리 <b id="distRemain">-</b> 해리</span>
+        <span>도착 예정 시각(ETA) <b id="eta">-</b></span>
+      </div>
+    </section>
+
+    <!-- 기능01 항해 정보 -->
+    <section class="card nav-card" id="navCard">
+      <h2>항해 정보 <small>기능01</small></h2>
+      <div class="values">
+        <div class="val wide"><label>위도</label><span id="lat">-</span></div>
+        <div class="val wide"><label>경도</label><span id="lon">-</span></div>
+        <div class="val"><label>속력 SOG</label><span><b id="sog">-</b><i>노트</i></span></div>
+        <div class="val"><label>침로 COG</label><span><b id="cog">-</b><i>°</i></span></div>
+        <div class="val"><label>선수 방위</label><span><b id="hdg">-</b><i>°</i></span></div>
+      </div>
+    </section>
+
+    <!-- 기능03 기상·해상 -->
+    <section class="card wx-card" id="wxCard">
+      <h2>기상 · 해상 <small>기능03</small></h2>
+      <div class="values">
+        <div class="val"><label>풍향</label><span><b id="windDir">-</b><i>°</i> <em id="windArrow" class="arrow">↓</em></span></div>
+        <div class="val" data-key="windSpeed"><label>풍속</label><span><b id="windSpeed">-</b><i>m/s</i></span></div>
+        <div class="val"><label>파고</label><span><b id="wave">-</b><i>m</i></span></div>
+        <div class="val" data-key="depth"><label>수심</label><span><b id="depth">-</b><i>m</i></span></div>
+        <div class="val"><label>수온</label><span><b id="waterTemp">-</b><i>℃</i></span></div>
+        <div class="val"><label>기압</label><span><b id="pressure">-</b><i>hPa</i></span></div>
+      </div>
+    </section>
+
+    <!-- 기능04 기관·연료 -->
+    <section class="card eng-card" id="engCard">
+      <h2>기관 · 연료 <small>기능04</small></h2>
+      <div class="values">
+        <div class="val"><label>엔진 회전수</label><span><b id="rpm">-</b><i>RPM</i></span></div>
+        <div class="val"><label>연료 소모량</label><span><b id="fuelRate">-</b><i>L/h</i></span></div>
+        <div class="val" data-key="coolantTemp"><label>냉각수 온도</label><span><b id="coolant">-</b><i>℃</i></span></div>
+        <div class="val wide" data-key="fuelLevel"><label>연료 잔량</label><span><b id="fuelLevel">-</b><i>%</i></span>
+          <div class="bar"><div id="fuelBar" class="bar-fill"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 기능05 경보 -->
+    <section class="card alarm-card">
+      <h2>경보 <small>기능05</small> <span id="alarmCount" class="badge">0</span></h2>
+      <ul id="alarmList" class="alarm-list">
+        <li class="empty">현재 경보 없음</li>
+      </ul>
+    </section>
+
+    <!-- 기능06 추이 그래프 -->
+    <section class="card chart-card">
+      <h2>추이 그래프 (최근 60초) <small>기능06</small></h2>
+      <canvas id="chartCanvas"></canvas>
+    </section>
+  </main>
+
+  <script src="sim.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
